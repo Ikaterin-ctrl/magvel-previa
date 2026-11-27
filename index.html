@@ -1,50 +1,34 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
-  <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <meta name="description" content="Especialistas em manutenção e reparos de veículos elétricos em Campinas. Atendimento premium, peças originais e diagnóstico especializado.">
-    <title>Magvel Manutenção em Veículos Elétricos</title>
-
-    <!-- Favicon -->
-    <link rel="icon" href="./icon_e60e7db3656f80a6f5b3e55dc2ad0edd.ico">
-
-    <!-- Stylesheets -->
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/ui/dist/fancybox.css" />
-    <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
-
-    <!-- Fancybox JS -->
-    <script src="https://cdn.jsdelivr.net/npm/@fancyapps/ui/dist/fancybox.umd.js"></script>
-
-    <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=PP+Rader:wght@400;600&display=swap" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
-
-    <!-- SEO Meta Tags -->
-    <link rel="canonical" href="https://www.magvel.com.br/">
-    <meta name="keywords" content="manutenção de veículos elétricos, carrinhos de golfe, campinas, reparo de veículos elétricos, peças para veículos elétricos">
-
-    <!-- Open Graph / Facebook -->
-    <meta property="og:type" content="website">
-    <meta property="og:url" content="https://www.magvel.com.br/">
-    <meta property="og:title" content="Magvel Manutenção em Veículos Elétricos">
-    <meta property="og:description" content="Especialistas em manutenção e reparos de veículos elétricos em Campinas. Atendimento premium, peças originais e diagnóstico especializado.">
-    <meta property="og:image" content="https://www.magvel.com.br/assets/hero/Hero.webp">
-
-    <!-- Twitter -->
-    <meta property="twitter:card" content="summary_large_image">
-    <meta property="twitter:url" content="https://www.magvel.com.br/">
-    <meta property="twitter:title" content="Magvel Manutenção em Veículos Elétricos">
-    <meta property="twitter:description" content="Especialistas em manutenção e reparos de veículos elétricos em Campinas. Atendimento premium, peças originais e diagnóstico especializado.">
-    <meta property="twitter:image" content="https://www.magvel.com.br/assets/hero/Hero.webp">
-
-    <!-- Schema.org markup for Google -->
-    <script type="application/ld+json">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Magvel — Manutenção de carrinhos de golfe e veículos elétricos em Campinas</title>
+<meta name="description" content="Manutenção preventiva e corretiva, diagnóstico de falhas e troca de baterias para carrinhos de golfe e veículos elétricos em Campinas, SP.">
+<meta name="keywords" content="manutenção de veículos elétricos, carrinhos de golfe, campinas, reparo de veículos elétricos, peças para veículos elétricos">
+<meta name="theme-color" content="#f6f4ef">
+<link rel="icon" href="./icon_e60e7db3656f80a6f5b3e55dc2ad0edd.ico">
+<link rel="canonical" href="https://www.magvel.com.br/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.magvel.com.br/">
+<meta property="og:title" content="Magvel — Manutenção de carrinhos de golfe e veículos elétricos">
+<meta property="og:description" content="Manutenção preventiva e corretiva, diagnóstico e troca de baterias em Campinas, SP.">
+<meta property="og:image" content="https://www.magvel.com.br/assets/hero/Hero.webp">
+<meta property="twitter:card" content="summary_large_image">
+<meta property="twitter:image" content="https://www.magvel.com.br/assets/hero/Hero.webp">
+<script>
+  // aplica o tema antes de desenhar a página (evita piscar)
+  (function(){
+    var s=null;try{s=localStorage.getItem('tema')}catch(e){}
+    var d=s?s==='dark':window.matchMedia('(prefers-color-scheme: dark)').matches;
+    if(d)document.documentElement.setAttribute('data-theme','dark');
+  })();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">
     {
       "@context": "http://schema.org",
       "@type": "LocalBusiness",
@@ -78,7 +62,7 @@
           "Friday"
         ],
         "opens": "08:00",
-        "closes": "18:00"
+        "closes": "16:00"
       },
       "sameAs": [
         "https://wa.me/5519983680292"
@@ -86,313 +70,167 @@
       "priceRange": "$"
     }
     </script>
-  </head>
-  <body>
-    <header role="banner">
-      <a href="index.html" class="logo-link">
-        <img src="./assets/logos/logo_verde.png" alt="Logo Magvel" class="logo">
-      </a>
-      <button class="hamburger-menu" aria-label="Abrir menu" aria-expanded="false">
-        <span class="hamburger-menu__line"></span>
-        <span class="hamburger-menu__line"></span>
-        <span class="hamburger-menu__line"></span>
+</head>
+<body>
+
+<div class="top">
+  <div class="wrap">
+    <a class="brand" href="./" aria-label="Magvel, início"><img class="logo" src="assets/logos/logo-preta.png" alt="Magvel"></a>
+    <nav>
+      <a href="#servicos">Serviços</a>
+      <a href="#galeria">Galeria</a>
+      <a href="#contato">Contato</a>
+      <a class="pill email" href="mailto:contato@magvel.com">Email</a>
+      <a class="pill" href="https://wa.me/5519983680292?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20Magvel.">WhatsApp</a>
+      <button class="theme" id="tema" type="button" aria-label="Alternar modo noturno" title="Modo noturno">
+        <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+        <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
       </button>
-      <nav aria-label="Contato" class="contact-nav">
-        <ul class="contact-buttons">
-          <li><a href="mailto:contato@magvel.com" class="btn">Email</a></li>
-          <li><a href="https://wa.me/5519983680292" class="btn">WhatsApp</a></li>
-          <li><a href="tel:+551932461235" class="btn">Ligue Agora</a></li>
-        </ul>
-      </nav>
-    </header>
+    </nav>
+  </div>
+</div>
 
-    <main>
-      <!-- Hero Section -->
-      <section class="hero" aria-labelledby="hero-title">
-        <div class="hero-text" data-aos="fade-right">
-          <h1 id="hero-title" style="font-family: 'Montserrat',sans-serif;">Magvel<br>Manutenção em Veículos Elétricos</h1>
-          <h2 style="font-family: 'Roboto',sans-serif;">A manutenção que seu carrinho de Golfe merece</h2>
+<main>
+<div class="wrap">
+  <div class="hero">
+    <div>
+      <h1>A manutenção que seu carrinho de golfe merece.</h1>
+      <p>Revisão, conserto e baterias. Para donos de carrinho, clubes e empresas, em Campinas.</p>
+      <div class="cta">
+        <a class="pill big" href="https://wa.me/5519983680292?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20Magvel%20e%20preciso%20de%20ajuda%20com%20meu%20carrinho.">Chamar no WhatsApp</a>
+        <a class="pill big" href="tel:+551932461235">Ligue agora</a>
+      </div>
+      <p class="status" id="status" hidden><i></i><span></span></p>
+    </div>
+    <div class="hero-img"><img src="assets/hero/Hero.webp" alt="Carrinho de golfe Magvel em vista transparente, mostrando a parte elétrica"></div>
+  </div>
+
+  <div class="facts">
+    <div><b>Rua Antônio Cunha Abreu, 322</b>Campinas · <a href="https://www.google.com/maps/dir/?api=1&destination=Rua%20Ant%C3%B4nio%20Cunha%20Abreu%2C%20322%20-%20Jardim%20Santa%20Monica%2C%20Campinas%20-%20SP%2C%2013082-145">Como chegar</a></div>
+    <div><b><a href="tel:+551932461235">(19) 3246-1235</a></b>ou <a href="tel:+551932164068">(19) 3216-4068</a></div>
+    <div><b><a href="https://g.page/r/CcrDbmGw6czbEAE/review">★★★★★ no Google</a></b>Veja o que os clientes dizem</div>
+  </div>
+</div>
+
+<section id="servicos">
+  <div class="wrap servicos">
+    <div>
+      <h2>O que você precisa?</h2>
+      <p class="hint">Toque numa opção e a conversa já abre no WhatsApp.</p>
+    </div>
+    <ul>
+        <li><a class="svc" href="https://wa.me/5519983680292?text=Ol%C3%A1%21%20Preciso%20de%20revis%C3%A3o%20ou%20conserto%20no%20meu%20carrinho."><span><h3>Revisão ou conserto</h3><small>Preventiva e corretiva</small></span><em>WhatsApp →</em></a></li>
+        <li><a class="svc" href="https://wa.me/5519983680292?text=Ol%C3%A1%21%20Meu%20carrinho%20est%C3%A1%20com%20um%20problema%20e%20preciso%20de%20um%20diagn%C3%B3stico."><span><h3>Carrinho com defeito</h3><small>Diagnóstico de falhas</small></span><em>WhatsApp →</em></a></li>
+        <li><a class="svc" href="https://wa.me/5519983680292?text=Ol%C3%A1%21%20Quero%20trocar%20as%20baterias%20do%20meu%20carrinho."><span><h3>Troca de baterias</h3><small>Peças de boa qualidade</small></span><em>WhatsApp →</em></a></li>
+        <li><a class="svc" href="https://wa.me/5519983680292?text=Ol%C3%A1%21%20Tenho%20uma%20d%C3%BAvida."><span><h3>Outro assunto</h3><small>Conta pra gente</small></span><em>WhatsApp →</em></a></li>
+    </ul>
+  </div>
+</section>
+
+<section id="galeria">
+  <div class="wrap">
+    <h2>Veja de perto.</h2>
+    <div class="tabs" role="tablist" aria-label="Escolha a galeria">
+      <button class="tab on" type="button" role="tab" aria-selected="true" data-tab="oficina">Oficina <span>14</span></button>
+      <button class="tab" type="button" role="tab" aria-selected="false" data-tab="pecas">Peças <span>19</span></button>
+    </div>
+
+    <button class="teaser" id="teaser" type="button" aria-expanded="false" aria-controls="stage">
+      <span id="teaser-txt">14 fotos da oficina</span>
+      <span class="pill">Abrir fotos</span>
+    </button>
+
+    <div class="stage-wrap" id="stage">
+      <div class="stage-in" id="stage-in">
+        <div class="viewport" id="vp">
+          <img id="c-img" alt="">
+          <button class="c-btn c-p" type="button" aria-label="Foto anterior">‹</button>
+          <button class="c-btn c-n" type="button" aria-label="Próxima foto">›</button>
         </div>
-        <div class="hero-image" data-aos="fade-left">
-          <img src="./assets/hero/Hero.webp" alt="Golf Cart" class="large-golf-cart">
+        <div class="bar">
+          <span class="c-cap" id="c-cap"></span>
+          <span class="c-count" id="c-count"></span>
+          <a class="pill" id="c-wa" hidden>Pedir esta peça</a>
+          <button class="close" id="c-close" type="button">Fechar</button>
         </div>
-      </section>
+        <div class="thumbs" id="thumbs" aria-label="Miniaturas"></div>
+      </div>
+    </div>
 
-      <!-- Resumo de Benefícios -->
-      <section class="benefits" aria-labelledby="benefits-title" data-aos="fade-up">
-        <h2 id="benefits-title">Por que escolher a Magvel?</h2>
-        <ul class="benefits-list">
-          <li>Atendimento rápido e direto, sem formulários</li>
-          <li>Garantia de qualidade em todos os serviços</li>
-          <li>Técnicos especializados com anos de experiência</li>
-        </ul>
-      </section>
+    <ul class="src" id="s-oficina" hidden>
+      <li data-src="assets/galeria_de_imagens/pagina-1-jpg.webp" data-cap="Carrinhos e motos na oficina"></li>
+      <li data-src="assets/galeria_de_imagens/1.webp" data-cap="Carrinho no elevador, ao lado de veículos elétricos"></li>
+      <li data-src="assets/galeria_de_imagens/veiculo_no_elevador.webp" data-cap="Carrinho no elevador"></li>
+      <li data-src="assets/galeria_de_imagens/3.webp" data-cap="Interior da oficina"></li>
+      <li data-src="assets/galeria_de_imagens/2.webp" data-cap="Carrinho desmontado, em manutenção"></li>
+      <li data-src="assets/galeria_de_imagens/peças.webp" data-cap="Controladores na bancada"></li>
+      <li data-src="assets/galeria_de_imagens/3-ve-C3-ADculos-png.webp" data-cap="Veículos aguardando manutenção"></li>
+      <li data-src="assets/galeria_de_imagens/4.webp" data-cap="Elevador, carrinho e moto"></li>
+      <li data-src="assets/galeria_de_imagens/Enfileirados-lado-A.webp" data-cap="Carrinhos enfileirados"></li>
+      <li data-src="assets/galeria_de_imagens/No-elevador-png.webp" data-cap="Elevador da oficina"></li>
+      <li data-src="assets/galeria_de_imagens/Ve-C3-ADculos-lado-a.webp" data-cap="Carrinhos lado a lado"></li>
+      <li data-src="assets/galeria_de_imagens/veiculo_do_ano.webp" data-cap="Veículo elétrico em montagem"></li>
+      <li data-src="assets/galeria_de_imagens/Veiculos-2-png.webp" data-cap="Carrinhos alinhados na oficina"></li>
+      <li data-src="assets/galeria_de_imagens/Zoom-manuten-C3-A7-C.webp" data-cap="Carrinho em manutenção no elevador"></li>
+    </ul>
+    <ul class="src" id="s-pecas" hidden>
+      <li data-src="assets/galeria_de_peças/acelerador.webp" data-cap="Acelerador"></li>
+      <li data-src="assets/galeria_de_peças/bateria_De_litio.webp" data-cap="Bateria de Lítio"></li>
+      <li data-src="assets/galeria_de_peças/cabo_De_conexão_bateria.webp" data-cap="Cabo de Conexão"></li>
+      <li data-src="assets/galeria_de_peças/cabos_de_bateria.webp" data-cap="Cabos de Bateria"></li>
+      <li data-src="assets/galeria_de_peças/carregador_De_bateria_2.webp" data-cap="Carregador de Bateria"></li>
+      <li data-src="assets/galeria_de_peças/carregador_de_bateria.webp" data-cap="Carregador de Bateria"></li>
+      <li data-src="assets/galeria_de_peças/controlador.webp" data-cap="Controlador"></li>
+      <li data-src="assets/galeria_de_peças/freio.webp" data-cap="Freio"></li>
+      <li data-src="assets/galeria_de_peças/jogo_de_baterias.webp" data-cap="Jogo de Baterias"></li>
+      <li data-src="assets/galeria_de_peças/kit_de_freio.webp" data-cap="Kit de Freio"></li>
+      <li data-src="assets/galeria_de_peças/kit_farol.webp" data-cap="Kit Farol"></li>
+      <li data-src="assets/galeria_de_peças/medidor_De_bateria.webp" data-cap="Medidor de Bateria"></li>
+      <li data-src="assets/galeria_de_peças/medidor_de_bateria_2.webp" data-cap="Medidor de Bateria"></li>
+      <li data-src="assets/galeria_de_peças/motor.webp" data-cap="Motor"></li>
+      <li data-src="assets/galeria_de_peças/motor_e_sistema_de_torque.webp" data-cap="Motor e Sistema de Torque"></li>
+      <li data-src="assets/galeria_de_peças/pneus.webp" data-cap="Pneus"></li>
+      <li data-src="assets/galeria_de_peças/pneus2.webp" data-cap="Pneus"></li>
+      <li data-src="assets/galeria_de_peças/solenoide.webp" data-cap="Solenoide"></li>
+      <li data-src="assets/galeria_de_peças/tambores_De_freio.webp" data-cap="Tambores de Freio"></li>
+    </ul>
+  </div>
+</section>
 
-      <!-- Prova Social Google -->
-      <section class="social-proof" aria-labelledby="social-proof-title" data-aos="fade-up">
-        <h2 id="social-proof-title">Avaliações no Google</h2>
-        <p class="star-rating">★★★★★</p>
-        <p><strong>5 estrelas com base em avaliações no google</strong></p>
-        <a href="https://g.page/r/CcrDbmGw6czbEAE/review" target="_blank" rel="noopener" class="btn">Ver avaliações no Google</a>
-      </section>
+<section id="contato">
+  <div class="wrap contato">
+    <div>
+      <h2>Fale direto com os donos.</h2>
+      <p class="hint">Sem intermediários e sem formulário. Quem responde é quem conserta.</p>
+      <dl>
+        <dt>Endereço</dt>
+        <dd>Rua Antônio Cunha Abreu, 322<br>Jardim Santa Mônica, Campinas – SP<br>13082-145</dd>
+        <dt>Telefones</dt>
+        <dd><a href="tel:+551932461235">(19) 3246-1235</a> · <a href="tel:+551932164068">(19) 3216-4068</a></dd>
+        <dt>E-mail</dt>
+        <dd><a href="mailto:contato@magvel.com">contato@magvel.com</a></dd>
+      </dl>
+      <div class="cta">
+        <a class="pill" href="https://wa.me/5519983680292?text=Ol%C3%A1%2C%20Fl%C3%A1vio%21%20Vim%20pelo%20site%20da%20Magvel.">WhatsApp Flávio</a>
+        <a class="pill" href="https://wa.me/5519983680308?text=Ol%C3%A1%2C%20Marco%21%20Vim%20pelo%20site%20da%20Magvel.">WhatsApp Marco</a>
+      </div>
+      <p class="review"><a href="https://g.page/r/CcrDbmGw6czbEAE/review">★★★★★ Veja as avaliações no Google</a></p>
+    </div>
+    <iframe class="map" title="Mapa da Magvel" loading="lazy"
+      src="https://maps.google.com/maps?q=Rua%20Ant%C3%B4nio%20Cunha%20Abreu%2C%20322%20-%20Jardim%20Santa%20Monica%2C%20Campinas%20-%20SP&output=embed"></iframe>
+  </div>
+</section>
+</main>
 
-      <!-- Galeria de Manutenções -->
-      <section id="masonry-gallery" class="masonry-gallery" aria-labelledby="manute-gallery-title" data-aos="fade-up">
-        <h2 id="manute-gallery-title">Galeria de Manutenções</h2>
-        <div class="swiper mySwiper">
-          <div class="swiper-wrapper">
-            <div class="swiper-slide">
-              <a href="./assets/galeria_de_imagens/1.webp" data-fancybox="maintenance-gallery" data-caption="Carrinho de golfe em manutenção no elevador, com veículos elétricos ao fundo.">
-                <img src="./assets/galeria_de_imagens/1.webp" alt="Carrinho de golfe em manutenção no elevador, com veículos elétricos ao fundo.">
-              </a>
-            </div>
-            <div class="swiper-slide">
-              <a href="./assets/galeria_de_imagens/2.webp" data-fancybox="maintenance-gallery" data-caption="Detalhe lateral de carrinho desmontado em processo de manutenção.">
-                <img src="./assets/galeria_de_imagens/2.webp" alt="Detalhe lateral de carrinho desmontado em processo de manutenção.">
-              </a>
-            </div>
-            <div class="swiper-slide">
-              <a href="./assets/galeria_de_imagens/3-ve-C3-ADculos-png.webp" data-fancybox="maintenance-gallery" data-caption="Oficina com diversos carrinhos de golfe e veículos aguardando manutenção.">
-                <img src="./assets/galeria_de_imagens/3-ve-C3-ADculos-png.webp" alt="Oficina com diversos carrinhos de golfe e veículos aguardando manutenção.">
-              </a>
-            </div>
-            <div class="swiper-slide">
-              <a href="./assets/galeria_de_imagens/3.webp" data-fancybox="maintenance-gallery" data-caption="Carrinhos enfileirados em ambiente interno da oficina, prontos para revisão.">
-                <img src="./assets/galeria_de_imagens/3.webp" alt="Carrinhos enfileirados em ambiente interno da oficina, prontos para revisão.">
-              </a>
-            </div>
-            <div class="swiper-slide">
-              <a href="./assets/galeria_de_imagens/4.webp" data-fancybox="maintenance-gallery" data-caption="Carrinho de golfe e motocicleta em área de serviço da oficina.">
-                <img src="./assets/galeria_de_imagens/4.webp" alt="Carrinho de golfe e motocicleta em área de serviço da oficina.">
-              </a>
-            </div>
-            <div class="swiper-slide">
-              <a href="./assets/galeria_de_imagens/Enfileirados-lado-A.webp" data-fancybox="maintenance-gallery" data-caption="Carrinhos alinhados lado a lado na oficina, mostrando diversidade de modelos.">
-                <img src="./assets/galeria_de_imagens/Enfileirados-lado-A.webp" alt="Carrinhos alinhados lado a lado na oficina, mostrando diversidade de modelos.">
-              </a>
-            </div>
-            <div class="swiper-slide">
-              <a href="./assets/galeria_de_imagens/No-elevador-png.webp" data-fancybox="maintenance-gallery" data-caption="Carrinho no elevador, destacando o processo técnico de manutenção.">
-                <img src="./assets/galeria_de_imagens/No-elevador-png.webp" alt="Carrinho no elevador, destacando o processo técnico de manutenção.">
-              </a>
-            </div>
-            <div class="swiper-slide">
-              <a href="./assets/galeria_de_imagens/pagina-1-jpg.webp" data-fancybox="maintenance-gallery" data-caption="Vista geral da oficina com carrinhos e motos, evidenciando a estrutura ampla.">
-                <img src="./assets/galeria_de_imagens/pagina-1-jpg.webp" alt="Vista geral da oficina com carrinhos e motos, evidenciando a estrutura ampla.">
-              </a>
-            </div>
-            <div class="swiper-slide">
-              <a href="./assets/galeria_de_imagens/peças.webp" data-fancybox="maintenance-gallery" data-caption="Controladores e peças eletrônicas em bancada, prontos para instalação ou reparo.">
-                <img src="./assets/galeria_de_imagens/peças.webp" alt="Controladores e peças eletrônicas em bancada, prontos para instalação ou reparo.">
-              </a>
-            </div>
-            <div class="swiper-slide">
-              <a href="./assets/galeria_de_imagens/Ve-C3-ADculos-lado-a.webp" data-fancybox="maintenance-gallery" data-caption="Carrinhos estacionados lado a lado, prontos para entrega ou finalização.">
-                <img src="./assets/galeria_de_imagens/Ve-C3-ADculos-lado-a.webp" alt="Carrinhos estacionados lado a lado, prontos para entrega ou finalização.">
-              </a>
-            </div>
-            <div class="swiper-slide">
-              <a href="./assets/galeria_de_imagens/veiculo_do_ano.webp" data-fancybox="maintenance-gallery" data-caption="Veículo elétrico em processo de montagem, destacando o motor elétrico e o sistema de fiação, evidenciando a tecnologia e o cuidado na oficina da Magvel.">
-                <img src="./assets/galeria_de_imagens/veiculo_do_ano.webp" alt="Veículo elétrico em processo de montagem, destacando o motor elétrico e o sistema de fiação, evidenciando a tecnologia e o cuidado na oficina da Magvel.">
-              </a>
-            </div>
-            <div class="swiper-slide">
-              <a href="./assets/galeria_de_imagens/veiculo_no_elevador.webp" data-fancybox="maintenance-gallery" data-caption="Carrinho de golfe premium elevado no elevador da Magvel, em inspeção detalhada, demonstrando a infraestrutura moderna e a atenção especializada.">
-                <img src="./assets/galeria_de_imagens/veiculo_no_elevador.webp" alt="Carrinho de golfe premium elevado no elevador da Magvel, em inspeção detalhada, demonstrando a infraestrutura moderna e a atenção especializada.">
-              </a>
-            </div>
-            <div class="swiper-slide">
-              <a href="./assets/galeria_de_imagens/Veiculos-2-png.webp" data-fancybox="maintenance-gallery" data-caption="Carrinhos de golfe alinhados na oficina, prontos para inspeção e manutenção detalhada.">
-                <img src="./assets/galeria_de_imagens/Veiculos-2-png.webp" alt="Carrinhos de golfe alinhados na oficina, prontos para inspeção e manutenção detalhada.">
-              </a>
-            </div>
-            <div class="swiper-slide">
-              <a href="./assets/galeria_de_imagens/Zoom-manuten-C3-A7-C.webp" data-fancybox="maintenance-gallery" data-caption="Detalhe frontal de carrinho verde em manutenção no elevador, mostrando foco na estrutura e suspensão.">
-                <img src="./assets/galeria_de_imagens/Zoom-manuten-C3-A7-C.webp" alt="Detalhe frontal de carrinho verde em manutenção no elevador, mostrando foco na estrutura e suspensão.">
-              </a>
-            </div>
-          </div>
-          <div class="swiper-button-next"></div>
-          <div class="swiper-button-prev"></div>
-          <div class="swiper-pagination"></div>
-        </div>
-      </section>
+<div class="wrap">
+  <footer><span>© Magvel</span><a href="https://www.google.com/maps/dir/?api=1&destination=Rua%20Ant%C3%B4nio%20Cunha%20Abreu%2C%20322%20-%20Jardim%20Santa%20Monica%2C%20Campinas%20-%20SP%2C%2013082-145">Como chegar</a></footer>
+</div>
 
-      <!-- Serviços Prestados -->
-      <section class="servicos-prestados" aria-labelledby="services-title" data-aos="fade-up">
-        <h2 id="services-title">Serviços Prestados</h2>
-        <div class="servicos">
-          <div class="quadrado green-lime" id="quadrado1">
-            <h3>Manutenção Preventiva e Corretiva</h3>
-            <p>Garanta que seu veículo esteja sempre em ótimas condições com nossa manutenção especializada.</p>
-          </div>
-          <div class="quadrado dark-gray" id="quadrado2">
-            <h3>Diagnóstico de Falhas</h3>
-            <p>Utilizamos tecnologia avançada para identificar e corrigir problemas antes que se tornem críticos.</p>
-          </div>
-          <div class="quadrado dark-gray" id="quadrado3">
-            <h3>Substituição de Baterias</h3>
-            <p>Troca de baterias com peças de alta qualidade para manter o desempenho ideal do seu veículo.</p>
-          </div>
-          
+<div class="dock">
+  <a class="pill" href="https://wa.me/5519983680292?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20Magvel%20e%20preciso%20de%20ajuda%20com%20meu%20carrinho.">WhatsApp</a>
+  <a class="pill" href="tel:+551932461235">Ligue agora</a>
+</div>
 
-      </section>
-
-      <!-- Bloco de Captura -->
-      <section class="interest-capture" aria-labelledby="capture-title" data-aos="fade-up">
-        <h2 id="capture-title">Não encontrou o que procurava?</h2>
-        <p>Entre em contato conosco e encontramos a solução para você!</p>
-        <a href="https://wa.me/5519983680292" class="btn" id="whatsapp-link">
-          <i class="fab fa-whatsapp" aria-hidden="true"></i> Entre em contato
-        </a>
-      </section>
-
-      <!-- Galeria de Peças -->
-      <section id="masonry-gallery2" class="masonry-gallery2" aria-labelledby="pieces-gallery-title" data-aos="fade-up">
-        <h2 id="pieces-gallery-title">Galeria de Peças</h2>
-        <div class="swiper mySwiperParts">
-          <div class="swiper-wrapper">
-            <div class="swiper-slide">
-              <a href="./assets/galeria_de_peças/acelerador.webp" data-fancybox="gallery-parts" data-caption="Acelerador">
-                <img src="./assets/galeria_de_peças/acelerador.webp" alt="Peça - Acelerador">
-              </a>
-            </div>
-            <div class="swiper-slide">
-              <a href="./assets/galeria_de_peças/bateria_De_litio.webp" data-fancybox="gallery-parts" data-caption="Bateria de Lítio">
-                <img src="./assets/galeria_de_peças/bateria_De_litio.webp" alt="Peça - Bateria de Lítio">
-              </a>
-            </div>
-            <div class="swiper-slide">
-              <a href="./assets/galeria_de_peças/cabo_De_conexão_bateria.webp" data-fancybox="gallery-parts" data-caption="Cabo de Conexão">
-                <img src="./assets/galeria_de_peças/cabo_De_conexão_bateria.webp" alt="Peça - Cabo de Conexão">
-              </a>
-            </div>
-            <div class="swiper-slide">
-              <a href="./assets/galeria_de_peças/cabos_de_bateria.webp" data-fancybox="gallery-parts" data-caption="Cabos de Bateria">
-                <img src="./assets/galeria_de_peças/cabos_de_bateria.webp" alt="Peça - Cabos de Bateria">
-              </a>
-            </div>
-            <div class="swiper-slide">
-              <a href="./assets/galeria_de_peças/carregador_De_bateria_2.webp" data-fancybox="gallery-parts" data-caption="Carregador de Bateria">
-                <img src="./assets/galeria_de_peças/carregador_De_bateria_2.webp" alt="Peça - Carregador de Bateria">
-              </a>
-            </div>
-            <div class="swiper-slide">
-              <a href="./assets/galeria_de_peças/carregador_de_bateria.webp" data-fancybox="gallery-parts" data-caption="Carregador de Bateria">
-                <img src="./assets/galeria_de_peças/carregador_de_bateria.webp" alt="Peça - Carregador de Bateria">
-              </a>
-            </div>
-            <div class="swiper-slide">
-              <a href="./assets/galeria_de_peças/controlador.webp" data-fancybox="gallery-parts" data-caption="Controlador">
-                <img src="./assets/galeria_de_peças/controlador.webp" alt="Peça - Controlador">
-              </a>
-            </div>
-            <div class="swiper-slide">
-              <a href="./assets/galeria_de_peças/freio.webp" data-fancybox="gallery-parts" data-caption="Freio">
-                <img src="./assets/galeria_de_peças/freio.webp" alt="Peça - Freio">
-              </a>
-            </div>
-            <div class="swiper-slide">
-              <a href="./assets/galeria_de_peças/jogo_de_baterias.webp" data-fancybox="gallery-parts" data-caption="Jogo de Baterias">
-                <img src="./assets/galeria_de_peças/jogo_de_baterias.webp" alt="Peça - Jogo de Baterias">
-              </a>
-            </div>
-            <div class="swiper-slide">
-              <a href="./assets/galeria_de_peças/kit_de_freio.webp" data-fancybox="gallery-parts" data-caption="Kit de Freio">
-                <img src="./assets/galeria_de_peças/kit_de_freio.webp" alt="Peça - Kit de Freio">
-              </a>
-            </div>
-            <div class="swiper-slide">
-              <a href="./assets/galeria_de_peças/kit_farol.webp" data-fancybox="gallery-parts" data-caption="Kit Farol">
-                <img src="./assets/galeria_de_peças/kit_farol.webp" alt="Peça - Kit Farol">
-              </a>
-            </div>
-            <div class="swiper-slide">
-              <a href="./assets/galeria_de_peças/medidor_De_bateria.webp" data-fancybox="gallery-parts" data-caption="Medidor de Bateria">
-                <img src="./assets/galeria_de_peças/medidor_De_bateria.webp" alt="Peça - Medidor de Bateria">
-              </a>
-            </div>
-            <div class="swiper-slide">
-              <a href="./assets/galeria_de_peças/medidor_de_bateria_2.webp" data-fancybox="gallery-parts" data-caption="Medidor de Bateria">
-                <img src="./assets/galeria_de_peças/medidor_de_bateria_2.webp" alt="Peça - Medidor de Bateria">
-              </a>
-            </div>
-            <div class="swiper-slide">
-              <a href="./assets/galeria_de_peças/motor.webp" data-fancybox="gallery-parts" data-caption="Motor">
-                <img src="./assets/galeria_de_peças/motor.webp" alt="Peça - Motor">
-              </a>
-            </div>
-            <div class="swiper-slide">
-              <a href="./assets/galeria_de_peças/motor_e_sistema_de_torque.webp" data-fancybox="gallery-parts" data-caption="Motor e Sistema de Torque">
-                <img src="./assets/galeria_de_peças/motor_e_sistema_de_torque.webp" alt="Peça - Motor e Sistema de Torque">
-              </a>
-            </div>
-            <div class="swiper-slide">
-              <a href="./assets/galeria_de_peças/pneus.webp" data-fancybox="gallery-parts" data-caption="Pneus">
-                <img src="./assets/galeria_de_peças/pneus.webp" alt="Peça - Pneus">
-              </a>
-            </div>
-            <div class="swiper-slide">
-              <a href="./assets/galeria_de_peças/pneus2.webp" data-fancybox="gallery-parts" data-caption="Pneus">
-                <img src="./assets/galeria_de_peças/pneus2.webp" alt="Peça - Pneus">
-              </a>
-            </div>
-            <div class="swiper-slide">
-              <a href="./assets/galeria_de_peças/solenoide.webp" data-fancybox="gallery-parts" data-caption="Solenoide">
-                <img src="./assets/galeria_de_peças/solenoide.webp" alt="Peça - Solenoide">
-              </a>
-            </div>
-            <div class="swiper-slide">
-              <a href="./assets/galeria_de_peças/tambores_De_freio.webp" data-fancybox="gallery-parts" data-caption="Tambores de Freio">
-                <img src="./assets/galeria_de_peças/tambores_De_freio.webp" alt="Peça - Tambores de Freio">
-              </a>
-            </div>
-          </div>
-          <div class="swiper-button-next"></div>
-          <div class="swiper-button-prev"></div>
-          <div class="swiper-pagination"></div>
-        </div>
-
-      <!-- Contato Final -->
-      <section class="contact-section" aria-labelledby="contact-title" data-aos="fade-up">
-        <h2 id="contact-title">Entre em Contato Conosco</h2>
-        <div class="contact-info">
-          <p><strong>Telefones:</strong></p>
-          <p><i class="fas fa-phone" aria-hidden="true"></i> (19) 3246-1235</p>
-          <p><i class="fas fa-phone" aria-hidden="true"></i> (19) 3216-4068</p>
-          <p id="office-hours"></p>
-          <nav aria-label="WhatsApp contatos">
-            <ul class="contact-buttons">
-              <li><a href="https://wa.me/5519983680292" class="btn">WhatsApp Flávio</a></li>
-              <li><a href="https://wa.me/5519983680308" class="btn">WhatsApp Marco</a></li>
-            </ul>
-          </nav>
-          <div class="map-container">
-            <iframe
-              title="Mapa da Magvel"
-              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3677.1051785336083!2d-47.12362582555812!3d-22.8342345346901!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x94c8cf7c709a879f%3A0x9d1a1ae09b097985!2sR.%20Ant%C3%B4nio%20Cunha%20Abreu%2C%20322%20-%20Jardim%20Santa%20Monica%2C%20Campinas%20-%20SP%2C%2013082-145!5e0!3m2!1spt-BR!2sbr!4v1685377477485!5m2!1spt-BR!2sbr"
-              width="100%"
-              height="300"
-              style="border:0;"
-              allowfullscreen=""
-              loading="lazy"
-              referrerpolicy="no-referrer-when-downgrade">
-            </iframe>
-            <a href="https://www.google.com/maps/dir/?api=1&destination=Rua%20Ant%C3%B4nio%20Cunha%20Abreu%2C%20322%20-%20Jardim%20Santa%20Monica%2C%20Campinas%20-%20SP%2C%2013082-145" class="btn" target="_blank" rel="noopener noreferrer" style="margin: 15px 0;">Ir agora</a>
-          </div>
-        </div>
-      </section>
-    </main>
-
-    <footer>
-      <p class="impact-text">Quando só o melhor é suficiente, é Magvel.</p>
-    </footer>
-
-    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
-    <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
-    <script>
-      AOS.init();
-    </script>
-    <script src="script.js"></script>
-  </body>
+<script src="script.js"></script>
+</body>
 </html>

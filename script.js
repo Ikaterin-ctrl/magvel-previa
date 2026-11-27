@@ -1,138 +1,105 @@
-// Adicionamos um único 'listener' que espera a página carregar por completo.
-document.addEventListener('DOMContentLoaded', function() {
-
-  /* ================================================================== */
-  /* ANIMAÇÕES DE ENTRADA (UM ÚNICO OBSERVER OTIMIZADO)                */
-  /* ================================================================== */
-
-  // Opções para o nosso "olheiro"
-  const observerOptions = {
-    root: null,
-    rootMargin: '0px',
-    threshold: 0.15 // Ativa quando 15% do elemento estiver visível
-  };
-
-  // Criamos um único "olheiro" para todas as animações
-  const universalObserver = new IntersectionObserver((entries, observer) => {
-    entries.forEach(entry => {
-      // Quando um elemento entra na tela...
-      if (entry.isIntersecting) {
-        
-        // Se for um card de serviço (classe .quadrado)...
-        if (entry.target.classList.contains('quadrado')) {
-          entry.target.classList.add('active'); // Adiciona a classe para a animação de entrada
-          entry.target.classList.add('shine-on-scroll'); // Adiciona a classe para o brilho no mobile
-        } 
-        // Se for qualquer outra seção com a classe .animar...
-        else if (entry.target.classList.contains('animar')) {
-          entry.target.classList.add('section-visible'); // Adiciona a classe de fade-in
-        }
-        
-        // Paramos de "olhar" para o elemento para a animação não repetir
-        observer.unobserve(entry.target);
-      }
-    });
-  }, observerOptions);
-
-  // Mandamos o "olheiro" observar todos os elementos que têm a classe '.animar'
-  document.querySelectorAll('.animar').forEach(element => {
-    universalObserver.observe(element);
-  });
-  // E também observar todos os cards de serviço '.quadrado'
-  document.querySelectorAll('.quadrado').forEach(element => {
-    universalObserver.observe(element);
+/* Modo noturno, lembrado entre visitas */
+document.getElementById('tema').addEventListener('click',function(){
+    var root=document.documentElement;
+    var dark=root.getAttribute('data-theme')!=='dark';
+    if(dark)root.setAttribute('data-theme','dark');else root.removeAttribute('data-theme');
+    try{localStorage.setItem('tema',dark?'dark':'light')}catch(e){}
+    var m=document.querySelector('meta[name="theme-color"]');
+    if(m)m.setAttribute('content',dark?'#101318':'#f6f4ef');
   });
 
+/* Aberto agora / fechado (seg a sex, 8h às 16h) */
+(function(){
+  var el=document.getElementById('status');if(!el)return;
+  var n=new Date(),d=n.getDay(),h=n.getHours();
+  var open=d>=1&&d<=5&&h>=8&&h<16;
+  el.hidden=false;
+  el.classList.toggle('open',open);
+  el.querySelector('span').innerHTML=open
+    ? '<b>Aberto agora</b> · atendemos até as 16h'
+    : 'Fechado agora · atendemos de seg a sex, das 8h às 16h';
+})();
 
-  /* ================================================================== */
-  /* INICIALIZAÇÃO DOS CARROSSÉIS (SWIPERJS)                             */
-  /* ================================================================== */
-
-  // Carrossel 1: Manutenções
-  const swiperMaintenance = new Swiper(".mySwiper", {
-    effect: "fade",
-    fadeEffect: { crossFade: true },
-    navigation: {
-      nextEl: ".swiper-button-next",
-      prevEl: ".swiper-button-prev",
-    },
-    pagination: {
-      el: ".swiper-pagination",
-      clickable: true,
-    },
-    autoplay: {
-      delay: 5000,
-      disableOnInteraction: false,
-    },
-    loop: true,
+/* Galeria em carrossel: fechada por padrão, abre ao tocar */
+(function(){
+  var teaser=document.getElementById('teaser');if(!teaser)return;
+  var stage=document.getElementById('stage'),inner=document.getElementById('stage-in'),
+      vp=document.getElementById('vp'),img=document.getElementById('c-img'),
+      cap=document.getElementById('c-cap'),cnt=document.getElementById('c-count'),
+      wa=document.getElementById('c-wa'),thumbs=document.getElementById('thumbs'),
+      tabs=document.querySelectorAll('.tab');
+  var sets={oficina:[],pecas:[]},names={oficina:' fotos da oficina',pecas:' fotos de peças'};
+  Object.keys(sets).forEach(function(k){
+    document.querySelectorAll('#s-'+k+' li').forEach(function(li){sets[k].push({src:li.dataset.src,cap:li.dataset.cap})});
   });
+  var cur='oficina',i=0,isOpen=false;
+  inner.inert=true;
 
-  // Carrossel 2: Peças
-  const swiperParts = new Swiper(".mySwiperParts", {
-    effect: "slide",
-    slidesPerView: 1, // Começa com 1 no mobile
-    spaceBetween: 30,
-    navigation: {
-      nextEl: ".swiper-button-next",
-      prevEl: ".swiper-button-prev",
-    },
-    pagination: {
-      el: ".swiper-pagination",
-      clickable: true,
-    },
-    autoplay: {
-      delay: 4000,
-      disableOnInteraction: false,
-    },
-    loop: true,
-    // Define como ele se comporta em telas maiores
-    breakpoints: {
-      640: { slidesPerView: 2, spaceBetween: 20 },
-      768: { slidesPerView: 3, spaceBetween: 40 },
-      1024: { slidesPerView: 4, spaceBetween: 50 },
-    }
-  });
-
-  // Aplica a imagem de cada slide como background.
-  // Isso garante que a imagem apareça inteira e centralizada em qualquer tamanho de galeria.
-  document.querySelectorAll('.swiper-slide').forEach(slide => {
-    const img = slide.querySelector('img');
-    if (img) {
-      slide.style.backgroundImage = `url(${img.src})`;
-    }
-  });
-
-  /* ================================================================== */
-  /* HORÁRIO DE ATENDIMENTO DINÂMICO                                    */
-  /* ================================================================== */
-  const officeHoursEl = document.getElementById('office-hours');
-  if (officeHoursEl) {
-    const today = new Date().getDay();
-    const currentHour = new Date().getHours();
-    const isOpen = (today >= 1 && today <= 5) && (currentHour >= 8 && currentHour < 16);
-
-    if (isOpen) {
-      officeHoursEl.innerHTML = '<strong>Aberto agora:</strong> Atendendo até as 16:00';
-      officeHoursEl.style.color = '#3A7D44';
-    } else {
-      officeHoursEl.innerHTML = '<strong>Fechado agora:</strong> Atendemos de Seg a Sex, das 08:00 às 16:00';
-      officeHoursEl.style.color = '#c0392b';
-    }
+  function show(n){
+    var L=sets[cur];i=(n+L.length)%L.length;var it=L[i];
+    img.classList.remove('on');
+    var t=new Image();t.onload=function(){if(L[i]!==it)return;img.src=it.src;img.alt=it.cap;img.classList.add('on')};t.src=it.src;
+    var part=cur==='pecas';
+    // legenda visível só nas peças (é o nome do que se pede); nas fotos da oficina fica só no alt, para leitores de tela
+    cap.textContent=part?it.cap:'';cnt.textContent=(i+1)+' / '+L.length;
+    vp.classList.toggle('part',part);
+    if(part){wa.hidden=false;wa.href='https://wa.me/5519983680292?text='+encodeURIComponent('Olá! Tenho interesse em: '+it.cap+'. Vim pelo site da Magvel.')}
+    else wa.hidden=true;
+    [].forEach.call(thumbs.children,function(b,k){b.classList.toggle('on',k===i)});
+    var a=thumbs.children[i];
+    if(a)thumbs.scrollTo({left:a.offsetLeft-thumbs.clientWidth/2+a.clientWidth/2,behavior:'smooth'});
+    var nx=new Image();nx.src=L[(i+1)%L.length].src;
   }
-
-  /* ================================================================== */
-  /* CONTROLE DO MENU HAMBÚRGUER                                      */
-  /* ================================================================== */
-
-  const hamburgerBtn = document.querySelector('.hamburger-menu');
-  const contactNav = document.querySelector('.contact-nav');
-
-  if (hamburgerBtn && contactNav) {
-    hamburgerBtn.addEventListener('click', function() {
-      const isOpen = this.classList.toggle('is-open');
-      contactNav.classList.toggle('is-open');
-      this.setAttribute('aria-expanded', isOpen);
-      document.body.style.overflow = isOpen ? 'hidden' : '';
+  function build(){
+    thumbs.innerHTML='';thumbs.className='thumbs'+(cur==='pecas'?' part':'');
+    sets[cur].forEach(function(it,k){
+      var b=document.createElement('button');b.type='button';b.setAttribute('aria-label',it.cap);
+      var im=document.createElement('img');im.src=it.src;im.alt='';im.loading='lazy';b.appendChild(im);
+      b.addEventListener('click',function(){show(k)});thumbs.appendChild(b);
     });
   }
-});
+  function open(){
+    isOpen=true;build();show(0);
+    stage.classList.add('open');inner.inert=false;
+    teaser.setAttribute('aria-expanded','true');
+    setTimeout(function(){stage.scrollIntoView({behavior:'smooth',block:'nearest'})},120);
+  }
+  function close(){
+    isOpen=false;stage.classList.remove('open');inner.inert=true;
+    teaser.setAttribute('aria-expanded','false');teaser.focus({preventScroll:true});
+  }
+  teaser.addEventListener('click',open);
+  document.getElementById('c-close').addEventListener('click',close);
+  vp.querySelector('.c-p').addEventListener('click',function(){show(i-1)});
+  vp.querySelector('.c-n').addEventListener('click',function(){show(i+1)});
+  tabs.forEach(function(t){
+    t.addEventListener('click',function(){
+      cur=t.dataset.tab;
+      tabs.forEach(function(x){var on=x===t;x.classList.toggle('on',on);x.setAttribute('aria-selected',on)});
+      document.getElementById('teaser-txt').textContent=sets[cur].length+names[cur];
+      if(isOpen){build();show(0)}
+    });
+  });
+  document.addEventListener('keydown',function(e){
+    if(!isOpen)return;
+    if(e.key==='Escape')close();
+    else if(e.key==='ArrowLeft')show(i-1);
+    else if(e.key==='ArrowRight')show(i+1);
+  });
+  var x0=null;
+  vp.addEventListener('touchstart',function(e){x0=e.touches[0].clientX},{passive:true});
+  vp.addEventListener('touchend',function(e){
+    if(x0===null)return;var dx=e.changedTouches[0].clientX-x0;x0=null;
+    if(Math.abs(dx)>45)show(dx<0?i+1:i-1);
+  });
+})();
+
+/* Entrada suave das seções ao rolar */
+(function(){
+  if(!('IntersectionObserver' in window)||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  var els=document.querySelectorAll('.facts,.servicos li,#galeria .tabs,#galeria .teaser,#contato .wrap > *');
+  var io=new IntersectionObserver(function(es){
+    es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}});
+  },{threshold:.12});
+  els.forEach(function(el){el.classList.add('rv');io.observe(el)});
+})();
