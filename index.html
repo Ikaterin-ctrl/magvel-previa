@@ -127,27 +127,12 @@
   </div>
 </section>
 
-<figure class="band">
-  <img src="assets/galeria_de_imagens/pagina-1-jpg.webp" alt="Carrinhos de golfe e motos dentro da oficina da Magvel" loading="lazy" decoding="async">
-</figure>
-
 <section id="galeria">
   <div class="wrap">
     <h2>Fotos</h2>
     <div class="tabs" role="tablist" aria-label="Escolha a galeria">
       <button class="tab on" type="button" role="tab" aria-selected="true" data-tab="oficina">Oficina <span>14</span></button>
       <button class="tab" type="button" role="tab" aria-selected="false" data-tab="pecas">Peças <span>19</span></button>
-    </div>
-
-    <button class="teaser" id="teaser" type="button" aria-expanded="false" aria-controls="stage">
-      <span id="teaser-txt">14 fotos da oficina</span>
-      <span class="pill">Abrir fotos</span>
-    </button>
-
-    <div class="minis" id="minis">
-      <button class="m-arrow m-l" type="button" aria-label="Fotos anteriores">‹</button>
-      <div class="m-track" id="m-track"></div>
-      <button class="m-arrow m-r" type="button" aria-label="Próximas fotos">›</button>
     </div>
 
     <div class="stage-wrap" id="stage">
@@ -163,9 +148,15 @@
           <a class="pill" id="c-wa" hidden>Pedir esta peça</a>
           <button class="close" id="c-close" type="button">Fechar</button>
         </div>
-        <div class="thumbs" id="thumbs" aria-label="Miniaturas"></div>
       </div>
     </div>
+
+    <div class="minis" id="minis">
+      <button class="m-arrow m-l" type="button" aria-label="Fotos anteriores">‹</button>
+      <div class="m-track" id="m-track"></div>
+      <button class="m-arrow m-r" type="button" aria-label="Próximas fotos">›</button>
+    </div>
+    <p class="hint mini-hint">Toque numa foto para ampliar.</p>
 
     <ul class="src" id="s-oficina" hidden>
       <li data-src="assets/galeria_de_imagens/pagina-1-jpg.webp" data-cap="Carrinhos e motos na oficina"></li>

@@ -20,23 +20,23 @@ document.getElementById('tema').addEventListener('click',function(){
     : 'Fechado agora · atendemos de seg a sex, das 8h às 16h';
 })();
 
-/* Galeria em carrossel: fechada por padrão, abre ao tocar */
+/* Galeria: miniaturas rolando sozinhas; ao tocar numa, as miniaturas fecham e a foto abre grande */
 (function(){
-  var teaser=document.getElementById('teaser');if(!teaser)return;
-  var stage=document.getElementById('stage'),inner=document.getElementById('stage-in'),
+  var stage=document.getElementById('stage');if(!stage)return;
+  var inner=document.getElementById('stage-in'),
       vp=document.getElementById('vp'),img=document.getElementById('c-img'),
       cap=document.getElementById('c-cap'),cnt=document.getElementById('c-count'),
-      wa=document.getElementById('c-wa'),thumbs=document.getElementById('thumbs'),
+      wa=document.getElementById('c-wa'),
       minis=document.getElementById('minis'),track=document.getElementById('m-track'),
       tabs=document.querySelectorAll('.tab');
-  var sets={oficina:[],pecas:[]},names={oficina:' fotos da oficina',pecas:' fotos de peças'};
+  var sets={oficina:[],pecas:[]};
   Object.keys(sets).forEach(function(k){
     document.querySelectorAll('#s-'+k+' li').forEach(function(li){sets[k].push({src:li.dataset.src,cap:li.dataset.cap})});
   });
   var cur='oficina',i=0,isOpen=false;
   inner.inert=true;
-  buildMinis();
 
+  /* ---------- foto grande ---------- */
   function show(n){
     var L=sets[cur];i=(n+L.length)%L.length;var it=L[i];
     img.classList.remove('on');
@@ -47,40 +47,71 @@ document.getElementById('tema').addEventListener('click',function(){
     vp.classList.toggle('part',part);
     if(part){wa.hidden=false;wa.href='https://wa.me/5519983680292?text='+encodeURIComponent('Olá! Tenho interesse em: '+it.cap+'. Vim pelo site da Magvel.')}
     else wa.hidden=true;
-    [].forEach.call(thumbs.children,function(b,k){b.classList.toggle('on',k===i)});
-    var a=thumbs.children[i];
-    if(a)thumbs.scrollTo({left:a.offsetLeft-thumbs.clientWidth/2+a.clientWidth/2,behavior:'smooth'});
     var nx=new Image();nx.src=L[(i+1)%L.length].src;
   }
-  function build(){
-    thumbs.innerHTML='';thumbs.className='thumbs'+(cur==='pecas'?' part':'');
-    sets[cur].forEach(function(it,k){
-      var b=document.createElement('button');b.type='button';b.setAttribute('aria-label',it.cap);
-      var im=document.createElement('img');im.src=it.src;im.alt='';im.loading='lazy';b.appendChild(im);
-      b.addEventListener('click',function(){show(k)});thumbs.appendChild(b);
-    });
-  }
-  function buildMinis(){
-    track.innerHTML='';track.className='m-track'+(cur==='pecas'?' part':'');track.scrollLeft=0;
-    sets[cur].forEach(function(it,k){
-      var b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Abrir foto '+(k+1)+': '+it.cap);
-      var im=document.createElement('img');im.src=it.src;im.alt='';im.loading='lazy';im.decoding='async';b.appendChild(im);
-      b.addEventListener('click',function(){open(k)});track.appendChild(b);
-    });
-  }
   function open(n){
-    isOpen=true;build();show(n||0);minis.hidden=true;
+    isOpen=true;show(n||0);
+    minis.hidden=true;                    // as miniaturas fecham
     stage.classList.add('open');inner.inert=false;
-    teaser.setAttribute('aria-expanded','true');
     setTimeout(function(){stage.scrollIntoView({behavior:'smooth',block:'nearest'})},120);
   }
   function close(){
     isOpen=false;stage.classList.remove('open');inner.inert=true;
-    minis.hidden=false;teaser.setAttribute('aria-expanded','false');teaser.focus({preventScroll:true});
+    minis.hidden=false;sync();            // as miniaturas voltam a rolar
   }
-  teaser.addEventListener('click',function(){open(0)});
-  minis.querySelector('.m-l').addEventListener('click',function(){track.scrollBy({left:-track.clientWidth*0.85,behavior:'smooth'})});
-  minis.querySelector('.m-r').addEventListener('click',function(){track.scrollBy({left:track.clientWidth*0.85,behavior:'smooth'})});
+
+  /* ---------- miniaturas rolando (repetidas duas vezes para o laço não ter emenda) ---------- */
+  var pos=0,paused=false,resumeAt=0,last=0,visible=true;
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function buildMinis(){
+    track.innerHTML='';track.className='m-track'+(cur==='pecas'?' part':'');track.scrollLeft=0;pos=0;
+    var L=sets[cur];
+    for(var rep=0;rep<2;rep++){
+      L.forEach(function(it,k){
+        var b=document.createElement('button');b.type='button';
+        b.setAttribute('aria-label','Ampliar foto '+(k+1)+': '+it.cap);
+        if(rep){b.setAttribute('aria-hidden','true');b.tabIndex=-1}
+        var im=document.createElement('img');im.src=it.src;im.alt='';im.decoding='async';
+        if(k>11)im.loading='lazy';
+        b.appendChild(im);
+        b.addEventListener('click',function(){open(k)});
+        track.appendChild(b);
+      });
+    }
+  }
+  function half(){return track.scrollWidth/2}
+  function sync(){pos=track.scrollLeft}
+  function hold(ms){paused=true;resumeAt=performance.now()+ms}
+  function tick(t){
+    if(!last)last=t;var dt=Math.min(t-last,64);last=t;
+    if(paused&&resumeAt&&t>=resumeAt){paused=false;resumeAt=0;sync()}
+    if(!paused&&!isOpen&&visible&&!reduce&&!document.hidden){
+      pos+=dt*0.04;                       // ~40 px por segundo
+      var h=half();if(h>0&&pos>=h)pos-=h;
+      track.scrollLeft=pos;
+    }
+    requestAnimationFrame(tick);
+  }
+  buildMinis();
+  requestAnimationFrame(tick);
+  if('IntersectionObserver' in window){
+    new IntersectionObserver(function(es){visible=es[0].isIntersecting}).observe(minis);
+  }
+  // pausa enquanto a pessoa mexe
+  minis.addEventListener('mouseenter',function(){paused=true;resumeAt=0;sync()});
+  minis.addEventListener('mouseleave',function(){paused=false;sync()});
+  minis.addEventListener('focusin',function(){paused=true;resumeAt=0});
+  minis.addEventListener('focusout',function(){paused=false;sync()});
+  minis.addEventListener('touchstart',function(){hold(3000);sync()},{passive:true});
+  minis.addEventListener('wheel',function(){hold(2500)},{passive:true});
+  track.addEventListener('scroll',function(){
+    var h=half();
+    if(h>0){if(track.scrollLeft>=h)track.scrollLeft-=h;else if(track.scrollLeft<=0&&paused)track.scrollLeft+=h}
+  },{passive:true});
+  minis.querySelector('.m-l').addEventListener('click',function(){hold(3500);track.scrollBy({left:-track.clientWidth*0.8,behavior:'smooth'})});
+  minis.querySelector('.m-r').addEventListener('click',function(){hold(3500);track.scrollBy({left:track.clientWidth*0.8,behavior:'smooth'})});
+
+  /* ---------- controles ---------- */
   document.getElementById('c-close').addEventListener('click',close);
   vp.querySelector('.c-p').addEventListener('click',function(){show(i-1)});
   vp.querySelector('.c-n').addEventListener('click',function(){show(i+1)});
@@ -88,9 +119,8 @@ document.getElementById('tema').addEventListener('click',function(){
     t.addEventListener('click',function(){
       cur=t.dataset.tab;
       tabs.forEach(function(x){var on=x===t;x.classList.toggle('on',on);x.setAttribute('aria-selected',on)});
-      document.getElementById('teaser-txt').textContent=sets[cur].length+names[cur];
       buildMinis();
-      if(isOpen){build();show(0)}
+      if(isOpen)show(0);
     });
   });
   document.addEventListener('keydown',function(e){
@@ -110,7 +140,7 @@ document.getElementById('tema').addEventListener('click',function(){
 /* Entrada suave das seções ao rolar */
 (function(){
   if(!('IntersectionObserver' in window)||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-  var els=document.querySelectorAll('.facts,.servicos li,#galeria .tabs,#galeria .teaser,#contato .wrap > *');
+  var els=document.querySelectorAll('.facts,.servicos li,#galeria .tabs,#contato .wrap > *');
   var io=new IntersectionObserver(function(es){
     es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}});
   },{threshold:.12});
